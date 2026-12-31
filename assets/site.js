@@ -78,3 +78,20 @@ const menu=document.querySelector('#menu');menu?.addEventListener('click',()=>{c
     clearTimeout(timeout);
   }
 })();
+
+/* Player profile dialogs keep the full biography off the roster. */
+document.querySelectorAll('.member').forEach(card => {
+  const button = card.querySelector('.member-open');
+  const dialog = card.querySelector('.member-dialog');
+  if (!button || !dialog) return;
+  button.addEventListener('click', () => {
+    if (!dialog.open) dialog.showModal();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => button.focus());
+});
