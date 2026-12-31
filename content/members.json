@@ -8,6 +8,24 @@
       "committee": "Secretary"
     },
     {
+      "status": "Current",
+      "name": "Rhys Jones",
+      "section": "Cornets",
+      "position": "1st Cornet"
+    },
+    {
+      "status": "Current",
+      "name": "Carys Hoile",
+      "section": "Cornets",
+      "position": "1st Cornet"
+    },
+    {
+      "status": "Current",
+      "name": "Maureen Dalliday",
+      "section": "Cornets",
+      "position": "Repiano Cornet"
+    },
+    {
       "name": "James Butchart",
       "section": "Euphoniums and Baritones",
       "position": "Solo Euphonium",
@@ -16,21 +34,10 @@
       "bio": ""
     },
     {
-      "section": "Trombones",
-      "left": "10/01/2004",
-      "bio": "test",
-      "position": "bassest of trombones",
-      "joined": "10/01/1993",
-      "name": "Testy magee",
-      "photo": "images/trom.jpeg",
       "status": "Current",
-      "committee": "Chair"
-    },
-    {
-      "status": "Current",
-      "name": "Rhys Jones",
+      "name": "Nikki Taylor-Wylde",
       "section": "Cornets",
-      "position": "1st Cornet"
+      "position": "Soprano Cornet"
     }
   ]
 }
