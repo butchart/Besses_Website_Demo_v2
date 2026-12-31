@@ -7,6 +7,13 @@
       "status": "Current",
       "photo": "images/test.png",
       "bio": ""
+    },
+    {
+      "status": "Current",
+      "name": "Tamsin Timbrell",
+      "section": "Cornets",
+      "position": "Solo Cornet",
+      "committee": "Secretary"
     }
   ]
 }
