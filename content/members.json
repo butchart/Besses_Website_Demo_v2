@@ -1,19 +1,19 @@
 {
   "items": [
     {
+      "status": "Current",
+      "name": "Tamsin Timbrell",
+      "section": "Cornets",
+      "position": "Solo Cornet",
+      "committee": "Secretary"
+    },
+    {
       "name": "James Butchart",
       "section": "Euphoniums and Baritones",
       "position": "Solo Euphonium",
       "status": "Current",
       "photo": "images/test.png",
       "bio": ""
-    },
-    {
-      "status": "Current",
-      "name": "Tamsin Timbrell",
-      "section": "Cornets",
-      "position": "Solo Cornet",
-      "committee": "Secretary"
     },
     {
       "section": "Trombones",
@@ -25,6 +25,12 @@
       "photo": "images/trom.jpeg",
       "status": "Current",
       "committee": "Chair"
+    },
+    {
+      "status": "Current",
+      "name": "Rhys Jones",
+      "section": "Cornets",
+      "position": "1st Cornet"
     }
   ]
 }
