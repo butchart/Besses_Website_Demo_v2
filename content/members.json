@@ -14,6 +14,16 @@
       "section": "Cornets",
       "position": "Solo Cornet",
       "committee": "Secretary"
+    },
+    {
+      "status": "Current",
+      "name": "Testy magee",
+      "section": "Trombones",
+      "position": "bassest of trombones",
+      "photo": "images/trom.jpeg",
+      "joined": "10/01/1993",
+      "committee": "Chair",
+      "bio": "test"
     }
   ]
 }
