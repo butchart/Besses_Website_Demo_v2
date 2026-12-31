@@ -1,12 +1,21 @@
 from pathlib import Path
 import json, html, shutil, datetime, re
 from urllib.parse import urlparse
-R=Path(__file__).resolve().parent; O=R/'site'; O.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parent; O=R/'site'
+# Rebuild the generated output, so deleted or hidden media cannot survive a previous build.
+if O.exists(): shutil.rmtree(O)
+O.mkdir()
+published_images=set()
 def e(x): return html.escape(str(x or ''),quote=True)
 def load(n): return json.loads((R/'content'/f'{n}.json').read_text())
 def link(u): return e(u) if urlparse(str(u)).scheme in ('https','http','mailto') else '#'
 def photo(p,alt):
- p=str(p or '').lstrip('/'); return f'<img src="{e(p)}" alt="{e(alt)}" loading="lazy">' if p.startswith('images/') and (R/p).is_file() else '<div class="placeholder" aria-hidden="true">B<span>1818</span></div>'
+ p=str(p or '').lstrip('/')
+ src=R/p
+ if p.startswith('images/') and '..' not in Path(p).parts and src.is_file() and src.resolve().is_relative_to((R/'images').resolve()):
+  published_images.add(p)
+  return f'<img src="{e(p)}" alt="{e(alt)}" loading="lazy">'
+ return '<div class="placeholder" aria-hidden="true">B<span>1818</span></div>'
 def prose(s): return ''.join('<p>'+e(p).replace('\n','<br>')+'</p>' for p in str(s or '').split('\n\n') if p)
 S=load('settings'); M=load('members')['items']; H=load('history')['items']; V=load('vacancies')['items']; E=load('events')['items']; F=load('social')['items']; today=datetime.date.today().isoformat()
 nav=[('index','Home'),('events','Events'),('band','Our band'),('history','History'),('vacancies','Vacancies'),('contact','Contact')]
@@ -58,5 +67,10 @@ for x in sorted(H,key=lambda x:(int(x['year']),int(x.get('month') or 0),int(x.ge
 page('history','History',intro('EST. 1818','Our history.','Over two centuries of brass music.')+section('The Besses timeline','<label for="filter">Search the timeline</label><input id="filter" type="search" placeholder="Year, topic or keyword">'+''.join(entries)))
 page('vacancies','Vacancies',intro('JOIN US','Come and play.','We welcome enquiries from musicians.')+section('Current vacancies',vacancies()+f'<p>Contact Tony Rogers: <a href="mailto:{e(S["email"])}">{e(S["email"])}</a></p>'))
 page('contact','Contact',intro('GET IN TOUCH','Let’s talk.','Ask about joining, rehearsals or booking the band.')+section('Contact the band',f'<div class="grid two"><article class="panel"><h3>Playing enquiries</h3><p>Tony Rogers</p><a href="mailto:{e(S["email"])}?subject=Playing%20enquiry%20for%20Tony%20Rogers">Email Tony Rogers ↗</a></article><article class="panel"><h3>General and booking enquiries</h3><a href="mailto:{e(S["email"])}">Email the band ↗</a><p>{e(S["address"])}</p><a href="{link(S["map"])}">Directions ↗</a></article></div>'))
-for d in ['assets','images','admin']: shutil.copytree(R/d,O/d,dirs_exist_ok=True)
+for d in ['assets','admin']: shutil.copytree(R/d,O/d,dirs_exist_ok=True)
+# Only media referenced by a rendered public page belongs in the public artifact.
+for p in sorted(published_images):
+ target=O/p
+ target.parent.mkdir(parents=True,exist_ok=True)
+ shutil.copy2(R/p,target)
 (O/'.nojekyll').touch()
