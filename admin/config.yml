@@ -339,6 +339,13 @@
               "label": "Intro",
               "name": "intro",
               "widget": "string"
+            },
+            {
+              "label": "Automatic social feed URL",
+              "name": "social_feed_url",
+              "widget": "string",
+              "required": false,
+              "hint": "Leave blank until the band's Meta accounts are connected. Add only the public HTTPS feed endpoint, never an access token."
             }
           ]
         }
