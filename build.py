@@ -24,7 +24,19 @@ def member_status(x):
  if status=='Hidden': return 'Hidden'
  if status=='Former' or str(x.get('left') or '').strip(): return 'Former'
  return status
-def member(x): return f'<article class="panel member filter-item" data-search="{e(" ".join(str(v) for v in x.values()).lower())}">{photo(x.get("photo"),x["name"])}<div class="inside"><h3>{e(x["name"])}</h3><p class="gold">{e(x.get("position"))}</p><p>{e(x.get("joined"))}{" – "+e(x["left"]) if x.get("left") else ""}</p>'+ (f'<details><summary>Biography</summary>{prose(x.get("bio"))}</details>' if x.get('bio') else '')+'</div></article>'
+def member(x):
+ name=e(x["name"]); position=e(x.get("position")); section_name=e(x.get("section"))
+ dates=e(x.get("joined"))+(" – "+e(x["left"]) if x.get("left") else "")
+ member_photo=photo(x.get("photo"),x["name"])
+ biography=prose(x.get("bio")) or '<p class="muted">Biography coming soon.</p>'
+ search=e(" ".join(str(v) for v in x.values()).lower())
+ return (f'<article class="panel member filter-item" data-search="{search}">{member_photo}'
+         f'<div class="inside"><h3>{name}</h3><p class="gold">{position}</p>{f"<p>{dates}</p>" if dates else ""}'
+         f'<button type="button" class="member-open" aria-label="View profile for {name}" aria-haspopup="dialog">View profile ↗</button></div>'
+         f'<dialog class="member-dialog" aria-label="Player profile: {name}"><form method="dialog" class="member-dialog-close"><button type="submit" autofocus>Close ×</button></form>'
+         f'<div class="member-dialog-grid"><div class="member-dialog-photo">{member_photo}</div><div class="member-dialog-content">'
+         f'<div class="eyebrow">{section_name}</div><h2>{name}</h2><p class="gold">{position}</p>{f"<p>{dates}</p>" if dates else ""}'
+         f'<h3>Biography</h3>{biography}</div></div></dialog></article>')
 def social():
  posts=cards([f'<article class="panel"><div class="eyebrow">{e(x["platform"])}</div>{prose(x.get("text"))}<a href="{link(x["url"])}">View original post ↗</a></article>' for x in F]) if F else ''
  return posts+f'<div class="grid two" id="social-feeds" data-feed-url="{e(S.get("social_feed_url",""))}"><article class="panel social-panel"><h3>Facebook</h3><p>News, concerts and announcements.</p><div id="facebook-posts" aria-live="polite"></div><button id="facebook-load">Try Facebook timeline</button><div id="facebook-feed" data-page="{e(S["facebook"])}"></div><p><a href="{link(S["facebook"])}">Visit Facebook ↗</a></p></article><article class="panel social-panel"><h3>Instagram</h3><p>Photographs and moments from the band.</p><div id="instagram-posts" aria-live="polite"></div><p><a href="{link(S["instagram"])}">Follow on Instagram ↗</a></p></article></div>'
