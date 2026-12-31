@@ -57,7 +57,8 @@
                     "Former",
                     "Hidden"
                   ],
-                  "default": "Current"
+                  "default": "Current",
+                  "hint": "Choose Hidden to hide this profile, or Former to archive it manually. A leaving date also moves a Current player to Former members."
                 },
                 {
                   "label": "Photo",
@@ -75,7 +76,8 @@
                   "label": "Left",
                   "name": "left",
                   "widget": "string",
-                  "required": false
+                  "required": false,
+                  "hint": "Enter a leaving date once the player has left. The website will automatically move them to Former members unless Hidden is selected."
                 },
                 {
                   "label": "Committee",
