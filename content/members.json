@@ -16,14 +16,15 @@
       "committee": "Secretary"
     },
     {
-      "status": "Current",
-      "name": "Testy magee",
       "section": "Trombones",
+      "left": "10/01/2004",
+      "bio": "test",
       "position": "bassest of trombones",
-      "photo": "images/trom.jpeg",
       "joined": "10/01/1993",
-      "committee": "Chair",
-      "bio": "test"
+      "name": "Testy magee",
+      "photo": "images/trom.jpeg",
+      "status": "Current",
+      "committee": "Chair"
     }
   ]
 }
