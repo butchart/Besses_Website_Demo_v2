@@ -31,3 +31,14 @@
 .member-dialog-content p{overflow-wrap:anywhere}
 body:has(.member-dialog[open]){overflow:hidden}
 @media(max-width:600px){.member-dialog{padding:16px}.member-dialog-grid{grid-template-columns:1fr;gap:18px}.member-dialog-photo img,.member-dialog-photo .placeholder{max-height:260px}.member-dialog-content h3{margin-top:16px}}
+
+/* Compact roster cards; the full-size portrait and biography stay in the dialog. */
+.grid:has(> .member){grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.member>img,.member>.placeholder{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 30%}
+.member>.placeholder{display:grid;font-size:42px}
+.member>.placeholder span{font-size:10px}
+.member>.inside{padding:12px}
+.member>.inside h3{font-size:17px;line-height:1.25;margin-bottom:5px;overflow-wrap:anywhere}
+.member>.inside p{font-size:14px;line-height:1.4;margin:0 0 5px;overflow-wrap:anywhere}
+.member>.inside .member-open{font-size:12px;margin-top:5px}
+@media(max-width:480px){.grid:has(> .member){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.member>.inside{padding:10px}.member>.inside h3{font-size:16px}}
