@@ -2,6 +2,12 @@
   "items": [
     {
       "status": "Current",
+      "name": "Helen Butchart",
+      "section": "Musical Director",
+      "position": "Musical Director"
+    },
+    {
+      "status": "Current",
       "name": "Tamsin Timbrell",
       "section": "Cornets",
       "position": "Solo Cornet",
@@ -21,9 +27,33 @@
     },
     {
       "status": "Current",
+      "name": "Nikki Taylor-Wylde",
+      "section": "Cornets",
+      "position": "Soprano Cornet"
+    },
+    {
+      "status": "Current",
       "name": "Maureen Dalliday",
       "section": "Cornets",
       "position": "Repiano Cornet"
+    },
+    {
+      "status": "Current",
+      "name": "Catronia Roscoe",
+      "section": "Flugel and Horns",
+      "position": "Flugal Horn"
+    },
+    {
+      "status": "Current",
+      "name": "Nick Guzman",
+      "section": "Flugel and Horns",
+      "position": "Solo Horn"
+    },
+    {
+      "status": "Current",
+      "name": "Claire Etchells",
+      "section": "Flugel and Horns",
+      "position": "1st Horn"
     },
     {
       "name": "James Butchart",
@@ -35,9 +65,28 @@
     },
     {
       "status": "Current",
-      "name": "Nikki Taylor-Wylde",
-      "section": "Cornets",
-      "position": "Soprano Cornet"
+      "name": "Tony Rogers",
+      "section": "Euphoniums and Baritones",
+      "position": "2nd Euphonium"
+    },
+    {
+      "status": "Current",
+      "name": "Beth Hall Cooke",
+      "section": "Euphoniums and Baritones",
+      "position": "1st Baritone",
+      "committee": "Treasurer"
+    },
+    {
+      "status": "Current",
+      "name": "Evelyn Hall Cooke",
+      "section": "Trombones",
+      "position": "1st Trombone"
+    },
+    {
+      "status": "Current",
+      "name": "Brian Etchells",
+      "section": "Trombones",
+      "position": "Bass Trombone"
     }
   ]
 }
