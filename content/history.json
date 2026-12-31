@@ -4,8 +4,24 @@
       "year": 1818,
       "title": "The founding of Besses",
       "category": "Band history",
-      "body": "Founded in 1818, Besses o\u2019 th\u2019 Barn grew from its Lancashire roots to become a band known around the world. Today, the band continues that legacy in Whitefield, Greater Manchester.",
+      "body": "Founded in 1818, Besses o’ th’ Barn grew from its Lancashire roots to become a band known around the world. Today, the band continues that legacy in Whitefield, Greater Manchester.",
       "photos": []
+    },
+    {
+      "month": 1,
+      "photos": [
+        {
+          "image": "images/116770-service-file.jpg",
+          "caption": "Besses make their Christchurch debut"
+        }
+      ],
+      "body": "Besses o’ th’ Barn Band gave its first performance at the New Zealand International Exhibition in Christchurch on 13 January 1907. Local bands escorted Besses to the Sports Ground, where a large crowd gathered for the evening concert.",
+      "date_label": "13 January 1907",
+      "title": "Besses make their Christchurch debut",
+      "sources": "https://paperspast.natlib.govt.nz/newspapers/BA19070111.2.13",
+      "day": 10,
+      "year": 1907,
+      "category": "Touring"
     }
   ]
 }
