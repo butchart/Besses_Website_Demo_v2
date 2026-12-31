@@ -67,7 +67,8 @@
       "status": "Current",
       "name": "Tony Rogers",
       "section": "Euphoniums and Baritones",
-      "position": "2nd Euphonium"
+      "position": "2nd Euphonium",
+      "committee": "Chairman"
     },
     {
       "status": "Current",
@@ -92,7 +93,8 @@
       "status": "Current",
       "name": "Stephen Hughes",
       "section": "Basses",
-      "position": "Bb Bass"
+      "position": "Bb Bass",
+      "committee": "Historian "
     },
     {
       "status": "Current",
@@ -104,7 +106,8 @@
       "status": "Current",
       "name": "Laura Harrison",
       "section": "Percussion",
-      "position": "Percussionist "
+      "position": "Percussionist ",
+      "committee": "Librarian"
     }
   ]
 }
