@@ -87,6 +87,24 @@
       "name": "Brian Etchells",
       "section": "Trombones",
       "position": "Bass Trombone"
+    },
+    {
+      "status": "Current",
+      "name": "Stephen Hughes",
+      "section": "Basses",
+      "position": "Bb Bass"
+    },
+    {
+      "status": "Current",
+      "name": "Jimmy Tew",
+      "section": "Basses",
+      "position": "Eb Bass"
+    },
+    {
+      "status": "Current",
+      "name": "Laura Harrison",
+      "section": "Percussion",
+      "position": "Percussionist "
     }
   ]
 }
